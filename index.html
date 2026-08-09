@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190504">
+  <meta id="metaDescription" name="description" content="UCAK Store — Kerupuk ikan dan kemplang premium khas Palembang.">
+  <title>UCAK Store | Kerupuk Ikan & Kemplang Premium</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/style.css?v=compact-products-v2">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#beranda" aria-label="UCAK Store home">
+      <img src="assets/images/logo-ucak.png" alt="UCAK Store">
+    </a>
+
+    <div class="header-tools">
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama" data-i18n-aria="mainNavLabel">
+        <a class="active" href="#beranda" data-i18n="navHome">Beranda</a>
+        <a href="#produk" data-i18n="navProducts">Produk</a>
+        <a href="#tentang" data-i18n="navAbout">Tentang</a>
+        <a href="#kontak" data-i18n="navContact">Kontak</a>
+      </nav>
+
+      <div class="language-switch" role="group" aria-label="Pilih bahasa" data-i18n-aria="languageLabel">
+        <button class="lang-btn active" type="button" data-lang="id" aria-pressed="true">ID</button>
+        <span aria-hidden="true">/</span>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda" aria-label="UCAK Store hero">
+      <picture class="hero-picture" aria-hidden="true">
+        <source srcset="assets/images/hero-products.webp" type="image/webp">
+        <img src="assets/images/hero-products.jpg" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero-shade"></div>
+      <div class="hero-glow"></div>
+
+      <div class="hero-content reveal is-visible">
+        <div class="eyebrow"><span></span><b data-i18n="heroEyebrow">Khas Palembang</b><span></span></div>
+        <h1 data-i18n-html="heroTitle">Kerupuk Ikan &amp;<br>Kemplang <em>Premium</em></h1>
+        <p data-i18n="heroDescription">Dari ikan tenggiri pilihan, fresh, renyah, higienis, dan autentik. Siap dikirim ke seluruh Indonesia.</p>
+
+        <div class="hero-actions">
+          <!-- Replace #produk with your actual Shopee store URL when ready. -->
+          <a class="btn btn-primary" href="#produk" aria-label="Belanja produk UCAK Store" data-i18n-aria="shopAria">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V6a5 5 0 0 1 10 0v2h2.2a1.8 1.8 0 0 1 1.8 1.8l-1 10.4A2 2 0 0 1 18 22H6a2 2 0 0 1-2-1.8L3 9.8A1.8 1.8 0 0 1 4.8 8H7Zm2 0h6V6a3 3 0 1 0-6 0v2Zm-1 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm8 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
+            <span data-i18n="shopNow">Belanja Sekarang</span>
+          </a>
+          <a class="btn btn-video" href="#video-showcase">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            <span data-i18n="watchVideo">Tonton Video</span>
+          </a>
+          <a class="btn btn-outline" href="https://instagram.com/ucakstore.id" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 7.2 2Zm0 2A3.2 3.2 0 0 0 4 7.2v9.6A3.2 3.2 0 0 0 7.2 20h9.6a3.2 3.2 0 0 0 3.2-3.2V7.2A3.2 3.2 0 0 0 16.8 4H7.2Zm10.15 1.5a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+            Instagram @ucakstore.id
+          </a>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#produk" aria-label="Lihat produk" data-i18n-aria="exploreAria">
+        <span data-i18n="explore">Jelajahi</span><i></i>
+      </a>
+    </section>
+
+    <section class="section products" id="produk">
+      <div class="section-heading reveal">
+        <span class="kicker" data-i18n="productKicker">Pilihan UCAK</span>
+        <h2 data-i18n-html="productHeading">Rasa autentik dalam<br>setiap kerenyahan.</h2>
+        <p data-i18n="productIntro">Dibuat dari bahan pilihan dengan cita rasa khas Palembang.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card reveal">
+          <div class="product-media">
+            <picture>
+              <source srcset="assets/images/product-round-classic.webp" type="image/webp">
+              <img src="assets/images/product-round-classic.jpg" alt="UCAK round fish crackers in premium packaging" data-i18n-alt="roundImageAlt" loading="lazy" decoding="async">
+            </picture>
+            <span class="product-number">01</span>
+            <span class="product-badge" data-i18n="bestSeller">Best Seller</span>
+          </div>
+          <div class="product-content">
+            <span class="product-type" data-i18n="fishCracker">Kerupuk Ikan</span>
+            <h3 data-i18n="roundCrackers">Kerupuk Bulat</h3>
+            <p data-i18n="roundDescription">Ringan, renyah, dan gurih. Cocok untuk camilan maupun pelengkap hidangan.</p>
+            <a href="#" class="wa-link" data-wa-msg="waMsgRound"><span data-i18n="orderProduct">Pesan produk</span> <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="product-card featured reveal">
+          <div class="product-media">
+            <picture>
+              <source srcset="assets/images/product-curly-kemplang.webp" type="image/webp">
+              <img src="assets/images/product-curly-kemplang.jpg" alt="UCAK curly kemplang in premium packaging" data-i18n-alt="curlyImageAlt" loading="lazy" decoding="async">
+            </picture>
+            <span class="product-number">02</span>
+            <span class="product-badge" data-i18n="signatureProduct">Signature</span>
+          </div>
+          <div class="product-content">
+            <span class="product-type">Kemplang</span>
+            <h3 data-i18n="curlyKemplang">Kemplang Keriting</h3>
+            <p data-i18n="curlyDescription">Tekstur khas dengan rasa ikan yang kuat dan aroma gurih yang menggoda.</p>
+            <a href="#" class="wa-link" data-wa-msg="waMsgCurly"><span data-i18n="orderProduct">Pesan produk</span> <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="product-card reveal">
+          <div class="product-media">
+            <picture>
+              <source srcset="assets/images/product-round-premium.webp" type="image/webp">
+              <img src="assets/images/product-round-premium.jpg" alt="UCAK premium round kemplang in clear packaging" data-i18n-alt="premiumImageAlt" loading="lazy" decoding="async">
+            </picture>
+            <span class="product-number">03</span>
+            <span class="product-badge" data-i18n="premiumChoice">Premium Choice</span>
+          </div>
+          <div class="product-content">
+            <span class="product-type">Kemplang</span>
+            <h3 data-i18n="grilledKemplang">Kemplang Panggang</h3>
+            <p data-i18n="grilledDescription">Dipanggang hingga matang sempurna untuk rasa lebih ringan dan tetap renyah.</p>
+            <a href="#" class="wa-link" data-wa-msg="waMsgGrilled"><span data-i18n="orderProduct">Pesan produk</span> <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Video Showcase Section -->
+    <section class="section video-section" id="video-showcase">
+      <div class="video-container reveal">
+        <div class="video-text">
+          <span class="kicker" data-i18n="videoKicker">Favorit Keluarga</span>
+          <h2 data-i18n-html="videoHeading">Kerenyahan autentik yang<br>disukai anak &amp; keluarga.</h2>
+          <p data-i18n="videoDescription">Lihat langsung keceriaan menikmati Kerupuk Ikan &amp; Kemplang UCAK Store yang renyah, gurih, dan lezat.</p>
+          <a class="btn btn-whatsapp wa-link" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.2 8.2 0 0 1-5.82 2.42c-1.47 0-2.91-.39-4.18-1.14l-.3-.18-3.11.82.83-3.03-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.4 11.2c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31s-.87.85-.87 2.07c0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.68 4.25 3.75.59.26 1.05.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+            <span data-i18n="orderNowWa">Pesan Sekarang via WhatsApp</span>
+          </a>
+        </div>
+        <div class="video-card">
+          <video id="promoVideo" controls playsinline preload="metadata">
+            <source src="assets/images/kids.mp4" type="video/mp4">
+            Browser Anda tidak mendukung tayangan video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="tentang">
+      <div class="story-photo reveal" role="img" aria-label="Pemandangan Sungai Musi, Jembatan Ampera, dan bahan tradisional Palembang" data-i18n-aria="storyImageAria" data-parallax-card="story"></div>
+      <div class="story-copy reveal">
+        <span class="kicker" data-i18n="aboutKicker">Tentang Kami</span>
+        <h2 data-i18n-html="aboutHeading">Dari Palembang,<br>untuk seluruh Indonesia.</h2>
+        <p data-i18n="aboutDescription">UCAK Store menghadirkan kerupuk ikan dan kemplang dengan rasa autentik, bahan pilihan, serta proses produksi yang bersih. Setiap kemasan dibuat untuk menjaga kualitas hingga sampai ke tangan Anda.</p>
+        <div class="facts">
+          <div><strong>100%</strong><span data-i18n="authenticTaste">Rasa autentik</span></div>
+          <div><strong>Halal</strong><span data-i18n="safeEnjoy">Aman dinikmati</span></div>
+          <div><strong>Fresh</strong><span data-i18n="neatlyPacked">Dikemas rapi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="kontak">
+      <div class="contact-card reveal">
+        <div>
+          <span class="kicker" data-i18n="orderKicker">Pesan Sekarang</span>
+          <h2 data-i18n="contactHeading">Siap menikmati cita rasa khas Palembang?</h2>
+          <p data-i18n="contactDescription">Hubungi UCAK Store untuk informasi harga, stok, dan pengiriman.</p>
+          <div class="contact-phone">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.2 8.2 0 0 1-5.82 2.42c-1.47 0-2.91-.39-4.18-1.14l-.3-.18-3.11.82.83-3.03-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.4 11.2c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31s-.87.85-.87 2.07c0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.68 4.25 3.75.59.26 1.05.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+            <span>WhatsApp: <strong data-i18n="whatsappNumberDisplay">+62 812-7358-5117</strong></span>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-whatsapp wa-link" href="#" id="whatsappLink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.2 8.2 0 0 1-5.82 2.42c-1.47 0-2.91-.39-4.18-1.14l-.3-.18-3.11.82.83-3.03-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.4 11.2c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31s-.87.85-.87 2.07c0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.68 4.25 3.75.59.26 1.05.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+            <span data-i18n="contactWhatsApp">Hubungi via WhatsApp</span>
+          </a>
+          <a class="btn btn-outline" href="https://instagram.com/ucakstore.id" target="_blank" rel="noopener noreferrer" data-i18n="contactInstagram">Hubungi via Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="assets/images/logo-ucak.png" alt="UCAK Store">
+    <p data-i18n="footerTagline">Kerupuk ikan &amp; kemplang premium khas Palembang.</p>
+    <small>© <span id="year"></span> UCAK Store. <span data-i18n="rights">Hak cipta dilindungi.</span></small>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <a class="floating-whatsapp wa-link" href="#" aria-label="Chat via WhatsApp" data-i18n-aria="floatingWaTooltip">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.2 8.2 0 0 1-5.82 2.42c-1.47 0-2.91-.39-4.18-1.14l-.3-.18-3.11.82.83-3.03-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.4 11.2c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31s-.87.85-.87 2.07c0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.68 4.25 3.75.59.26 1.05.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+    <span class="floating-wa-badge"></span>
+    <span class="floating-wa-tooltip" data-i18n="floatingWaTooltip">Chat WhatsApp Kami</span>
+  </a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

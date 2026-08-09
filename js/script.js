@@ -1,0 +1,286 @@
+(() => {
+  'use strict';
+
+  const translations = {
+    id: {
+      pageTitle: 'UCAK Store | Kerupuk Ikan & Kemplang Premium',
+      metaDescription: 'UCAK Store — Kerupuk ikan dan kemplang premium khas Palembang.',
+      mainNavLabel: 'Navigasi utama',
+      languageLabel: 'Pilih bahasa',
+      navHome: 'Beranda',
+      navProducts: 'Produk',
+      navAbout: 'Tentang',
+      navContact: 'Kontak',
+      heroEyebrow: 'Khas Palembang',
+      heroTitle: 'Kerupuk Ikan &amp;<br>Kemplang <em>Premium</em>',
+      heroDescription: 'Dari ikan tenggiri pilihan, fresh, renyah, higienis, dan autentik. Siap dikirim ke seluruh Indonesia.',
+      shopNow: 'Belanja Sekarang',
+      shopAria: 'Belanja produk UCAK Store',
+      explore: 'Jelajahi',
+      exploreAria: 'Lihat produk',
+      productKicker: 'Pilihan UCAK',
+      productHeading: 'Rasa autentik dalam<br>setiap kerenyahan.',
+      productIntro: 'Dibuat dari bahan pilihan dengan cita rasa khas Palembang.',
+      fishCracker: 'Kerupuk Ikan',
+      roundCrackers: 'Kerupuk Bulat',
+      roundDescription: 'Ringan, renyah, dan gurih. Cocok untuk camilan maupun pelengkap hidangan.',
+      curlyKemplang: 'Kemplang Keriting',
+      curlyDescription: 'Tekstur khas dengan rasa ikan yang kuat dan aroma gurih yang menggoda.',
+      grilledKemplang: 'Kemplang Panggang',
+      grilledDescription: 'Dipanggang hingga matang sempurna untuk rasa lebih ringan dan tetap renyah.',
+      orderProduct: 'Pesan produk',
+      bestSeller: 'Paling Laris',
+      signatureProduct: 'Produk Khas',
+      premiumChoice: 'Pilihan Premium',
+      roundImageAlt: 'Kerupuk ikan bulat UCAK dalam kemasan premium',
+      curlyImageAlt: 'Kemplang keriting UCAK dalam kemasan premium',
+      premiumImageAlt: 'Kemplang bulat premium UCAK dalam kemasan bening',
+      aboutKicker: 'Tentang Kami',
+      aboutHeading: 'Dari Palembang,<br>untuk seluruh Indonesia.',
+      aboutDescription: 'UCAK Store menghadirkan kerupuk ikan dan kemplang dengan rasa autentik, bahan pilihan, serta proses produksi yang bersih. Setiap kemasan dibuat untuk menjaga kualitas hingga sampai ke tangan Anda.',
+      authenticTaste: 'Rasa autentik',
+      safeEnjoy: 'Aman dinikmati',
+      neatlyPacked: 'Dikemas rapi',
+      storyImageAria: 'Pemandangan Sungai Musi, Jembatan Ampera, dan bahan tradisional khas Palembang',
+      orderKicker: 'Pesan Sekarang',
+      contactHeading: 'Siap menikmati cita rasa khas Palembang?',
+      contactDescription: 'Hubungi UCAK Store untuk informasi harga, stok, dan pengiriman.',
+      contactInstagram: 'Hubungi via Instagram',
+      contactWhatsApp: 'Hubungi via WhatsApp',
+      whatsappNumberDisplay: '+62 812-7358-5117',
+      floatingWaTooltip: 'Chat WhatsApp Kami',
+      waMsgRound: 'Halo UCAK Store, saya ingin pesan Kerupuk Bulat.',
+      waMsgCurly: 'Halo UCAK Store, saya ingin pesan Kemplang Keriting.',
+      waMsgGrilled: 'Halo UCAK Store, saya ingin pesan Kemplang Panggang.',
+      watchVideo: 'Tonton Video',
+      videoKicker: 'Favorit Seluruh Keluarga',
+      videoHeading: 'Kerenyahan autentik yang<br>disukai anak &amp; keluarga.',
+      videoDescription: 'Lihat langsung keceriaan menikmati Kerupuk Ikan & Kemplang UCAK Store yang renyah, gurih, dan lezat.',
+      orderNowWa: 'Pesan via WhatsApp',
+      footerTagline: 'Kerupuk ikan & kemplang premium khas Palembang.',
+      rights: 'Hak cipta dilindungi.',
+      menuOpen: 'Buka menu',
+      menuClose: 'Tutup menu',
+      whatsappMessage: 'Halo UCAK Store, saya ingin bertanya tentang produk.',
+      whatsappMissing: 'Tambahkan nomor WhatsApp di file js/script.js pada variabel whatsappNumber.'
+    },
+    en: {
+      pageTitle: 'UCAK Store | Premium Fish Crackers & Kemplang',
+      metaDescription: 'UCAK Store — Premium Palembang fish crackers and kemplang.',
+      mainNavLabel: 'Main navigation',
+      languageLabel: 'Choose language',
+      navHome: 'Home',
+      navProducts: 'Products',
+      navAbout: 'About',
+      navContact: 'Contact',
+      heroEyebrow: 'Authentic Palembang',
+      heroTitle: 'Premium Fish Crackers<br>&amp; <em>Kemplang</em>',
+      heroDescription: 'Made with selected Spanish mackerel for a fresh, crispy, hygienic, and authentic taste. Ready for delivery across Indonesia.',
+      shopNow: 'Shop Now',
+      shopAria: 'Shop UCAK Store products',
+      explore: 'Explore',
+      exploreAria: 'View products',
+      productKicker: 'UCAK Selection',
+      productHeading: 'Authentic flavour in<br>every crispy bite.',
+      productIntro: 'Made from carefully selected ingredients with the signature taste of Palembang.',
+      fishCracker: 'Fish Crackers',
+      roundCrackers: 'Round Fish Crackers',
+      roundDescription: 'Light, crispy, and savoury. Perfect as a snack or a delicious side for your meal.',
+      curlyKemplang: 'Curly Kemplang',
+      curlyDescription: 'A distinctive texture with a rich fish flavour and an irresistible savoury aroma.',
+      grilledKemplang: 'Grilled Kemplang',
+      grilledDescription: 'Grilled to perfection for a lighter taste while keeping every bite satisfyingly crisp.',
+      orderProduct: 'Order product',
+      bestSeller: 'Best Seller',
+      signatureProduct: 'Signature',
+      premiumChoice: 'Premium Choice',
+      roundImageAlt: 'UCAK round fish crackers in premium packaging',
+      curlyImageAlt: 'UCAK curly kemplang in premium packaging',
+      premiumImageAlt: 'UCAK premium round kemplang in clear packaging',
+      aboutKicker: 'About Us',
+      aboutHeading: 'From Palembang,<br>to all of Indonesia.',
+      aboutDescription: 'UCAK Store brings you authentic fish crackers and kemplang made with selected ingredients and a clean production process. Every pack is carefully prepared to preserve its quality until it reaches you.',
+      authenticTaste: 'Authentic taste',
+      safeEnjoy: 'Safe to enjoy',
+      neatlyPacked: 'Carefully packed',
+      storyImageAria: 'Scenic Musi River view with Ampera Bridge and traditional Palembang ingredients',
+      orderKicker: 'Order Now',
+      contactHeading: 'Ready to enjoy the authentic taste of Palembang?',
+      contactDescription: 'Contact UCAK Store for pricing, stock availability, and delivery information.',
+      contactInstagram: 'Contact via Instagram',
+      contactWhatsApp: 'Contact via WhatsApp',
+      whatsappNumberDisplay: '+62 812-7358-5117',
+      floatingWaTooltip: 'Chat with Us on WhatsApp',
+      waMsgRound: 'Hello UCAK Store, I would like to order Round Fish Crackers.',
+      waMsgCurly: 'Hello UCAK Store, I would like to order Curly Kemplang.',
+      waMsgGrilled: 'Hello UCAK Store, I would like to order Grilled Kemplang.',
+      watchVideo: 'Watch Video',
+      videoKicker: 'Family Favorite',
+      videoHeading: 'Authentic crunch loved by<br>kids &amp; families.',
+      videoDescription: 'Watch the joyful moments of enjoying crispy and savory UCAK Store fish crackers.',
+      orderNowWa: 'Order via WhatsApp',
+      footerTagline: 'Premium Palembang fish crackers & kemplang.',
+      rights: 'All rights reserved.',
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
+      whatsappMessage: 'Hello UCAK Store, I would like to ask about your products.',
+      whatsappMissing: 'Add your WhatsApp number in js/script.js under the whatsappNumber variable.'
+    }
+  };
+
+  const header = document.getElementById('siteHeader');
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  const navLinks = [...document.querySelectorAll('.main-nav a')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const year = document.getElementById('year');
+  const langButtons = [...document.querySelectorAll('.lang-btn')];
+  const metaDescription = document.getElementById('metaDescription');
+  const parallaxCards = [...document.querySelectorAll('[data-parallax-card]')];
+
+  // WhatsApp number configured for UCAK Store (+6281273585117)
+  const whatsappNumber = '6281273585117';
+  let currentLanguage = localStorage.getItem('ucakLanguage') === 'en' ? 'en' : 'id';
+
+  year.textContent = new Date().getFullYear();
+
+  function t(key) {
+    return translations[currentLanguage][key] || translations.id[key] || key;
+  }
+
+  function updateWhatsAppLink() {
+    const waLinks = document.querySelectorAll('#whatsappLink, .wa-link, [data-wa-msg]');
+    if (whatsappNumber) {
+      const defaultMessage = encodeURIComponent(t('whatsappMessage'));
+      waLinks.forEach((link) => {
+        const msgKey = link.dataset.waMsg;
+        const message = msgKey ? encodeURIComponent(t(msgKey)) : defaultMessage;
+        link.href = `https://wa.me/${whatsappNumber}?text=${message}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.onclick = null;
+      });
+    } else {
+      waLinks.forEach((link) => {
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
+        link.href = '#';
+        link.onclick = (event) => {
+          event.preventDefault();
+          alert(t('whatsappMissing'));
+        };
+      });
+    }
+  }
+
+  function applyLanguage(language) {
+    currentLanguage = language === 'en' ? 'en' : 'id';
+    const dictionary = translations[currentLanguage];
+
+    document.documentElement.lang = currentLanguage;
+    document.title = dictionary.pageTitle;
+    metaDescription.content = dictionary.metaDescription;
+
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const key = element.dataset.i18n;
+      if (dictionary[key] !== undefined) element.textContent = dictionary[key];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach((element) => {
+      const key = element.dataset.i18nHtml;
+      if (dictionary[key] !== undefined) element.innerHTML = dictionary[key];
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+      const key = element.dataset.i18nAria;
+      if (dictionary[key] !== undefined) element.setAttribute('aria-label', dictionary[key]);
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+      const key = element.dataset.i18nAlt;
+      if (dictionary[key] !== undefined) element.setAttribute('alt', dictionary[key]);
+    });
+
+    langButtons.forEach((button) => {
+      const isActive = button.dataset.lang === currentLanguage;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+
+    localStorage.setItem('ucakLanguage', currentLanguage);
+    menuToggle.setAttribute('aria-label', mainNav.classList.contains('open') ? t('menuClose') : t('menuOpen'));
+    updateWhatsAppLink();
+  }
+
+  function setMenu(open) {
+    menuToggle.classList.toggle('open', open);
+    mainNav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? t('menuClose') : t('menuOpen'));
+  }
+
+  langButtons.forEach((button) => {
+    button.addEventListener('click', () => applyLanguage(button.dataset.lang));
+  });
+
+  menuToggle.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
+  navLinks.forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+  function updateHeader() {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+  }
+
+  function updateActiveNav() {
+    const marker = window.scrollY + window.innerHeight * 0.33;
+    let currentId = 'beranda';
+    sections.forEach((section) => {
+      if (marker >= section.offsetTop) currentId = section.id;
+    });
+    navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`));
+  }
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach((element) => revealObserver.observe(element));
+
+  window.addEventListener('scroll', () => {
+    updateHeader();
+    updateActiveNav();
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 820) setMenu(false);
+  });
+
+
+  const supportsFinePointer = window.matchMedia('(pointer:fine)').matches;
+  if (supportsFinePointer) {
+    parallaxCards.forEach((card) => {
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const moveX = (x - 0.5) * 18;
+        const moveY = (y - 0.5) * 18;
+        card.style.setProperty('--move-x', `${moveX}px`);
+        card.style.setProperty('--move-y', `${moveY}px`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--move-x', '0px');
+        card.style.setProperty('--move-y', '0px');
+      });
+    });
+  }
+
+  applyLanguage(currentLanguage);
+  updateHeader();
+  updateActiveNav();
+})();
