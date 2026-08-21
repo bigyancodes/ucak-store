@@ -5,6 +5,8 @@
     id: {
       pageTitle: 'UCAK Store | Kerupuk Ikan & Kemplang Premium',
       metaDescription: 'UCAK Store — Kerupuk ikan dan kemplang premium khas Palembang.',
+      brandAria: 'Beranda UCAK Store',
+      heroAria: 'Sambutan UCAK Store',
       mainNavLabel: 'Navigasi utama',
       languageLabel: 'Pilih bahasa',
       navHome: 'Beranda',
@@ -53,6 +55,7 @@
       waMsgCurly: 'Halo UCAK Store, saya ingin pesan Kemplang Keriting.',
       waMsgGrilled: 'Halo UCAK Store, saya ingin pesan Kemplang Panggang.',
       watchVideo: 'Tonton Video',
+      videoUnsupported: 'Browser Anda tidak mendukung tayangan video.',
       videoKicker: 'Favorit Seluruh Keluarga',
       videoHeading: 'Kerenyahan autentik yang<br>disukai anak &amp; keluarga.',
       videoDescription: 'Lihat langsung keceriaan menikmati Kerupuk Ikan & Kemplang UCAK Store yang renyah, gurih, dan lezat.',
@@ -67,6 +70,8 @@
     en: {
       pageTitle: 'UCAK Store | Premium Fish Crackers & Kemplang',
       metaDescription: 'UCAK Store — Premium Palembang fish crackers and kemplang.',
+      brandAria: 'UCAK Store home',
+      heroAria: 'Welcome to UCAK Store',
       mainNavLabel: 'Main navigation',
       languageLabel: 'Choose language',
       navHome: 'Home',
@@ -115,6 +120,7 @@
       waMsgCurly: 'Hello UCAK Store, I would like to order Curly Kemplang.',
       waMsgGrilled: 'Hello UCAK Store, I would like to order Grilled Kemplang.',
       watchVideo: 'Watch Video',
+      videoUnsupported: 'Your browser does not support video playback.',
       videoKicker: 'Family Favorite',
       videoHeading: 'Authentic crunch loved by<br>kids &amp; families.',
       videoDescription: 'Watch the joyful moments of enjoying crispy and savory UCAK Store fish crackers.',
