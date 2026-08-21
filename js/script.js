@@ -140,9 +140,25 @@
 
   // WhatsApp number configured for UCAK Store (+6281273585117)
   const whatsappNumber = '6281273585117';
-  let currentLanguage = localStorage.getItem('ucakLanguage') === 'en' ? 'en' : 'id';
+  const LANGUAGE_KEY = 'ucakLanguage';
 
-  year.textContent = new Date().getFullYear();
+  // localStorage can throw (privacy mode, blocked cookies, sandboxed frames).
+  // A failure here must not stop the rest of the page from working.
+  const storage = {
+    get(key) {
+      try { return window.localStorage.getItem(key); } catch (error) { return null; }
+    },
+    set(key, value) {
+      try { window.localStorage.setItem(key, value); } catch (error) { /* ignore */ }
+    },
+    remove(key) {
+      try { window.localStorage.removeItem(key); } catch (error) { /* ignore */ }
+    }
+  };
+
+  let currentLanguage = storage.get(LANGUAGE_KEY) === 'en' ? 'en' : 'id';
+
+  if (year) year.textContent = new Date().getFullYear();
 
   function t(key) {
     return translations[currentLanguage][key] || translations.id[key] || key;
@@ -179,7 +195,7 @@
 
     document.documentElement.lang = currentLanguage;
     document.title = dictionary.pageTitle;
-    metaDescription.content = dictionary.metaDescription;
+    if (metaDescription) metaDescription.content = dictionary.metaDescription;
 
     document.querySelectorAll('[data-i18n]').forEach((element) => {
       const key = element.dataset.i18n;
@@ -207,7 +223,7 @@
       button.setAttribute('aria-pressed', String(isActive));
     });
 
-    localStorage.setItem('ucakLanguage', currentLanguage);
+    storage.set(LANGUAGE_KEY, currentLanguage);
     menuToggle.setAttribute('aria-label', mainNav.classList.contains('open') ? t('menuClose') : t('menuOpen'));
     updateWhatsAppLink();
   }
@@ -231,33 +247,60 @@
     header.classList.toggle('scrolled', window.scrollY > 30);
   }
 
+  // Only sections that have a menu entry can become "active". Sections without
+  // one (such as the video showcase) keep the previous link highlighted instead
+  // of leaving the menu with nothing selected.
+  const navTargets = new Set(navLinks.map((link) => link.getAttribute('href')));
+  const trackedSections = sections.filter((section) => navTargets.has(`#${section.id}`));
+
   function updateActiveNav() {
     const marker = window.scrollY + window.innerHeight * 0.33;
-    let currentId = 'beranda';
-    sections.forEach((section) => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    let currentId = trackedSections.length ? trackedSections[0].id : '';
+    trackedSections.forEach((section) => {
       if (marker >= section.offsetTop) currentId = section.id;
     });
-    navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`));
+    // The last section is often too short to reach the marker; select it once
+    // the visitor has scrolled to the end of the page.
+    if (atBottom && trackedSections.length) currentId = trackedSections[trackedSections.length - 1].id;
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute('href') === `#${currentId}`;
+      link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
   }
 
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
+  const revealTargets = document.querySelectorAll('.reveal:not(.is-visible)');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach((element) => revealObserver.observe(element));
+  } else {
+    // Older browsers: show everything rather than leaving content invisible.
+    revealTargets.forEach((element) => element.classList.add('is-visible'));
+  }
 
-  document.querySelectorAll('.reveal:not(.is-visible)').forEach((element) => revealObserver.observe(element));
-
+  // Batch scroll work into one update per animation frame.
+  let scrollTicking = false;
   window.addEventListener('scroll', () => {
-    updateHeader();
-    updateActiveNav();
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(() => {
+      updateHeader();
+      updateActiveNav();
+      scrollTicking = false;
+    });
   }, { passive: true });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 820) setMenu(false);
+    if (window.innerWidth > 820 && mainNav.classList.contains('open')) setMenu(false);
   });
 
 
