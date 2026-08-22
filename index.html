@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
+  <a class="skip-link" href="#konten" data-i18n="skipToContent">Langsung ke konten</a>
+
   <header class="site-header" id="siteHeader">
     <a class="brand" href="#beranda" aria-label="Beranda UCAK Store" data-i18n-aria="brandAria">
       <img src="assets/images/logo-ucak.png" alt="UCAK Store">
@@ -25,9 +27,9 @@
       </nav>
 
       <div class="language-switch" role="group" aria-label="Pilih bahasa" data-i18n-aria="languageLabel">
-        <button class="lang-btn active" type="button" data-lang="id" aria-pressed="true">ID</button>
+        <button class="lang-btn active" type="button" data-lang="id" lang="id" aria-pressed="true" aria-label="Bahasa Indonesia">ID</button>
         <span aria-hidden="true">/</span>
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
       </div>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-controls="mainNav" aria-expanded="false">
@@ -36,7 +38,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="konten" tabindex="-1">
     <section class="hero" id="beranda" aria-label="Sambutan UCAK Store" data-i18n-aria="heroAria">
       <picture class="hero-picture" aria-hidden="true">
         <source srcset="assets/images/hero-products.webp" type="image/webp">

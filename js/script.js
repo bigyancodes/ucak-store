@@ -5,6 +5,7 @@
     id: {
       pageTitle: 'UCAK Store | Kerupuk Ikan & Kemplang Premium',
       metaDescription: 'UCAK Store — Kerupuk ikan dan kemplang premium khas Palembang.',
+      skipToContent: 'Langsung ke konten',
       brandAria: 'Beranda UCAK Store',
       heroAria: 'Sambutan UCAK Store',
       mainNavLabel: 'Navigasi utama',
@@ -70,6 +71,7 @@
     en: {
       pageTitle: 'UCAK Store | Premium Fish Crackers & Kemplang',
       metaDescription: 'UCAK Store — Premium Palembang fish crackers and kemplang.',
+      skipToContent: 'Skip to content',
       brandAria: 'UCAK Store home',
       heroAria: 'Welcome to UCAK Store',
       mainNavLabel: 'Main navigation',
@@ -230,24 +232,46 @@
     });
 
     storage.set(LANGUAGE_KEY, currentLanguage);
-    menuToggle.setAttribute('aria-label', mainNav.classList.contains('open') ? t('menuClose') : t('menuOpen'));
+    menuToggle.setAttribute('aria-label', isMenuOpen() ? t('menuClose') : t('menuOpen'));
     updateWhatsAppLink();
   }
 
-  function setMenu(open) {
+  // Everything outside the header is hidden from keyboard and screen readers
+  // while the full-screen mobile menu is open.
+  const backgroundRegions = [...document.querySelectorAll('.skip-link, main, .site-footer, .floating-whatsapp')];
+
+  function isMenuOpen() {
+    return mainNav.classList.contains('open');
+  }
+
+  function setMenu(open, { returnFocus = false } = {}) {
+    const wasOpen = isMenuOpen();
     menuToggle.classList.toggle('open', open);
     mainNav.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? t('menuClose') : t('menuOpen'));
+    backgroundRegions.forEach((region) => {
+      if (open) region.setAttribute('inert', '');
+      else region.removeAttribute('inert');
+    });
+    if (open && !wasOpen && navLinks[0]) navLinks[0].focus({ preventScroll: true });
+    if (!open && wasOpen && returnFocus) menuToggle.focus({ preventScroll: true });
   }
 
   langButtons.forEach((button) => {
     button.addEventListener('click', () => applyLanguage(button.dataset.lang));
   });
 
-  menuToggle.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
+  menuToggle.addEventListener('click', () => setMenu(!isMenuOpen(), { returnFocus: true }));
   navLinks.forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isMenuOpen()) {
+      event.preventDefault();
+      setMenu(false, { returnFocus: true });
+    }
+  });
 
   function updateHeader() {
     header.classList.toggle('scrolled', window.scrollY > 30);
@@ -306,7 +330,7 @@
   }, { passive: true });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 820 && mainNav.classList.contains('open')) setMenu(false);
+    if (window.innerWidth > 820 && isMenuOpen()) setMenu(false);
   });
 
 
