@@ -70,7 +70,8 @@ main:focus-visible { outline: none; }
   box-shadow: 0 12px 34px rgba(0,0,0,.24);
 }
 .brand { width: clamp(155px, 14vw, 220px); position: relative; z-index: 102; }
-.brand img { width: 100%; filter: drop-shadow(0 8px 18px rgba(0,0,0,.34)); }
+.brand picture { display: block; }
+.brand img { width: 100%; height: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.34)); }
 
 .main-nav { display: flex; align-items: center; gap: clamp(34px, 4.4vw, 68px); }
 .main-nav a {
@@ -414,7 +415,11 @@ main:focus-visible { outline: none; }
   inset: 0;
 }
 .story-photo::before {
-  background-image: url('../assets/images/about-palembang.webp');
+  background-image: url('../assets/images/about-palembang.jpg');
+  background-image: image-set(
+    url('../assets/images/about-palembang.webp') type('image/webp'),
+    url('../assets/images/about-palembang.jpg') type('image/jpeg')
+  );
   background-size: cover;
   background-position: center center;
   transform: translate3d(var(--move-x), var(--move-y), 0) scale(1.06);
@@ -554,7 +559,7 @@ body.menu-open .floating-whatsapp {
   background: #090101;
   color: #9f9287;
 }
-.site-footer img { width: 145px; }
+.site-footer img { width: 145px; height: auto; }
 .site-footer p, .site-footer small { margin: 0; font-size: 13px; }
 .site-footer small { text-align: right; }
 

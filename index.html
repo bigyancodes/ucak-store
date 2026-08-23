@@ -7,6 +7,7 @@
   <meta id="metaDescription" name="description" content="UCAK Store — Kerupuk ikan dan kemplang premium khas Palembang.">
   <title>UCAK Store | Kerupuk Ikan & Kemplang Premium</title>
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preload" as="image" href="assets/images/hero-products.webp" type="image/webp" fetchpriority="high">
 
   <!-- Social sharing previews. For image previews on Facebook/WhatsApp, add
        <meta property="og:image" content="https://YOUR-DOMAIN/assets/images/hero-products.jpg">
@@ -43,7 +44,10 @@
 
   <header class="site-header" id="siteHeader">
     <a class="brand" href="#beranda" aria-label="Beranda UCAK Store" data-i18n-aria="brandAria">
-      <img src="assets/images/logo-ucak.png" alt="UCAK Store">
+      <picture>
+        <source srcset="assets/images/logo-ucak.webp" type="image/webp">
+        <img src="assets/images/logo-ucak.png" alt="UCAK Store" width="1058" height="420">
+      </picture>
     </a>
 
     <div class="header-tools">
@@ -70,7 +74,7 @@
     <section class="hero" id="beranda" aria-label="Sambutan UCAK Store" data-i18n-aria="heroAria">
       <picture class="hero-picture" aria-hidden="true">
         <source srcset="assets/images/hero-products.webp" type="image/webp">
-        <img src="assets/images/hero-products.jpg" alt="" fetchpriority="high">
+        <img src="assets/images/hero-products.jpg" alt="" width="1672" height="941" fetchpriority="high">
       </picture>
       <div class="hero-shade"></div>
       <div class="hero-glow"></div>
@@ -114,7 +118,7 @@
           <div class="product-media">
             <picture>
               <source srcset="assets/images/product-round-classic.webp" type="image/webp">
-              <img src="assets/images/product-round-classic.jpg" alt="UCAK round fish crackers in premium packaging" data-i18n-alt="roundImageAlt" loading="lazy" decoding="async">
+              <img src="assets/images/product-round-classic.jpg" width="960" height="1200" alt="UCAK round fish crackers in premium packaging" data-i18n-alt="roundImageAlt" loading="lazy" decoding="async">
             </picture>
             <span class="product-number">01</span>
             <span class="product-badge" data-i18n="bestSeller">Best Seller</span>
@@ -131,7 +135,7 @@
           <div class="product-media">
             <picture>
               <source srcset="assets/images/product-curly-kemplang.webp" type="image/webp">
-              <img src="assets/images/product-curly-kemplang.jpg" alt="UCAK curly kemplang in premium packaging" data-i18n-alt="curlyImageAlt" loading="lazy" decoding="async">
+              <img src="assets/images/product-curly-kemplang.jpg" width="960" height="1200" alt="UCAK curly kemplang in premium packaging" data-i18n-alt="curlyImageAlt" loading="lazy" decoding="async">
             </picture>
             <span class="product-number">02</span>
             <span class="product-badge" data-i18n="signatureProduct">Signature</span>
@@ -148,7 +152,7 @@
           <div class="product-media">
             <picture>
               <source srcset="assets/images/product-round-premium.webp" type="image/webp">
-              <img src="assets/images/product-round-premium.jpg" alt="UCAK premium round kemplang in clear packaging" data-i18n-alt="premiumImageAlt" loading="lazy" decoding="async">
+              <img src="assets/images/product-round-premium.jpg" width="960" height="1200" alt="UCAK premium round kemplang in clear packaging" data-i18n-alt="premiumImageAlt" loading="lazy" decoding="async">
             </picture>
             <span class="product-number">03</span>
             <span class="product-badge" data-i18n="premiumChoice">Premium Choice</span>
@@ -176,7 +180,7 @@
           </a>
         </div>
         <div class="video-card">
-          <video id="promoVideo" controls playsinline preload="metadata">
+          <video id="promoVideo" controls playsinline preload="none" poster="assets/images/video-poster.jpg" width="1920" height="1080">
             <source src="assets/images/kids.mp4" type="video/mp4">
             <p data-i18n="videoUnsupported">Browser Anda tidak mendukung tayangan video.</p>
           </video>
@@ -221,7 +225,10 @@
   </main>
 
   <footer class="site-footer">
-    <img src="assets/images/logo-ucak.png" alt="UCAK Store">
+    <picture>
+      <source srcset="assets/images/logo-ucak.webp" type="image/webp">
+      <img src="assets/images/logo-ucak.png" alt="UCAK Store" width="1058" height="420" loading="lazy" decoding="async">
+    </picture>
     <p data-i18n="footerTagline">Kerupuk ikan &amp; kemplang premium khas Palembang.</p>
     <small>© <span id="year"></span> UCAK Store. <span data-i18n="rights">Hak cipta dilindungi.</span></small>
   </footer>

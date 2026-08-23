@@ -353,6 +353,18 @@
     });
   }
 
+  // Pause the showcase video when it scrolls out of view so it doesn't keep
+  // playing (and downloading) in the background.
+  const promoVideo = document.getElementById('promoVideo');
+  if (promoVideo && 'IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && !promoVideo.paused) promoVideo.pause();
+      });
+    }, { threshold: 0.2 });
+    videoObserver.observe(promoVideo);
+  }
+
   applyLanguage(currentLanguage);
   updateHeader();
   updateActiveNav();
