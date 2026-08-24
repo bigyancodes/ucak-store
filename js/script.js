@@ -164,7 +164,46 @@
     }
   };
 
-  let currentLanguage = storage.get(LANGUAGE_KEY) === 'en' ? 'en' : 'id';
+  const SUPPORTED_LANGUAGES = ['id', 'en'];
+
+  function languageFromUrl() {
+    try {
+      const value = new URLSearchParams(window.location.search).get('lang');
+      return SUPPORTED_LANGUAGES.includes(value) ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  // First visit with no saved choice: use English only for visitors whose
+  // browser prefers English and lists no Indonesian at all.
+  function languageFromBrowser() {
+    const preferred = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+      .map((code) => String(code).toLowerCase());
+    if (preferred.some((code) => code.startsWith('id'))) return 'id';
+    return preferred[0] && preferred[0].startsWith('en') ? 'en' : 'id';
+  }
+
+  // Priority: ?lang= link > saved choice > browser preference.
+  function initialLanguage() {
+    const stored = storage.get(LANGUAGE_KEY);
+    return languageFromUrl() || (SUPPORTED_LANGUAGES.includes(stored) ? stored : null) || languageFromBrowser();
+  }
+
+  // Keep ?lang= in the address bar in sync so a copied link opens in the same
+  // language. Only rewrites the URL when it already has a ?lang= parameter or
+  // the visitor actively switches language.
+  function syncLanguageInUrl(language, force) {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      const url = new URL(window.location.href);
+      if (!force && !url.searchParams.has('lang')) return;
+      url.searchParams.set('lang', language);
+      window.history.replaceState(null, '', url);
+    } catch (error) { /* ignore (e.g. file:// pages) */ }
+  }
+
+  let currentLanguage = initialLanguage();
 
   if (year) year.textContent = new Date().getFullYear();
 
@@ -260,7 +299,10 @@
   }
 
   langButtons.forEach((button) => {
-    button.addEventListener('click', () => applyLanguage(button.dataset.lang));
+    button.addEventListener('click', () => {
+      applyLanguage(button.dataset.lang);
+      syncLanguageInUrl(currentLanguage, true);
+    });
   });
 
   menuToggle.addEventListener('click', () => setMenu(!isMenuOpen(), { returnFocus: true }));
@@ -366,6 +408,7 @@
   }
 
   applyLanguage(currentLanguage);
+  syncLanguageInUrl(currentLanguage, false);
   updateHeader();
   updateActiveNav();
 })();

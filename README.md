@@ -12,7 +12,7 @@ A modern, responsive, bilingual web storefront designed for **UCAK Store** — a
 
 ## ✨ Features
 
-- **🌐 Instant Bilingual Toggle (ID / EN)**: Seamlessly switch between Indonesian and English without page reload. Remembers language choice using `localStorage`.
+- **🌐 Instant Bilingual Toggle (ID / EN)**: Seamlessly switch between Indonesian and English without page reload. Remembers language choice using `localStorage`, opens in English for browsers set to English, and supports shareable links such as `index.html?lang=en`.
 - **📱 Fully Responsive & Mobile-First**: Tailored layouts for mobile phones, tablets, and desktop displays.
 - **🎨 Premium Visual Aesthetic**: Dark-themed luxury color palette, refined typography, and smooth micro-interactions.
 - **⚡ Optimized Media Performance**: Utilizes modern `<picture>` tags with WebP format and JPG fallback for fast loading and crisp visuals.
