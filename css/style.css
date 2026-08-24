@@ -563,8 +563,10 @@ body.menu-open .floating-whatsapp {
 .site-footer p, .site-footer small { margin: 0; font-size: 13px; }
 .site-footer small { text-align: right; }
 
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+/* Scroll-in animation only runs when JavaScript is available; without it,
+   content is shown immediately instead of staying invisible. */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
 .product-card:nth-child(2) { transition-delay: .08s; }
 .product-card:nth-child(3) { transition-delay: .16s; }
 
@@ -647,7 +649,7 @@ body.menu-open .floating-whatsapp {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
 /* Language switch */
@@ -714,3 +716,8 @@ body.menu-open .floating-whatsapp {
   .language-switch { gap: 3px; }
   .lang-btn { min-width: 24px; padding-inline: 3px; }
 }
+
+/* Without JavaScript the menu button and language switch can't work, so hide
+   them; every section is still reachable by scrolling. */
+html:not(.js) .menu-toggle,
+html:not(.js) .language-switch { display: none; }
