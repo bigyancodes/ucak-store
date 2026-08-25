@@ -83,6 +83,10 @@
       orderLineCity: 'Kota pengiriman',
       orderLineNote: 'Catatan',
       orderClosing: 'Mohon info total harga dan ongkos kirimnya. Terima kasih!',
+      copyNumber: 'Salin',
+      copyNumberDone: 'Tersalin',
+      copyNumberStatus: 'Nomor WhatsApp disalin ke clipboard.',
+      backToTop: 'Kembali ke atas',
       footerTagline: 'Kerupuk ikan & kemplang premium khas Palembang.',
       rights: 'Hak cipta dilindungi.',
       menuOpen: 'Buka menu',
@@ -171,6 +175,10 @@
       orderLineCity: 'Delivery city',
       orderLineNote: 'Note',
       orderClosing: 'Please let me know the total price and shipping cost. Thank you!',
+      copyNumber: 'Copy',
+      copyNumberDone: 'Copied',
+      copyNumberStatus: 'WhatsApp number copied to clipboard.',
+      backToTop: 'Back to top',
       footerTagline: 'Premium Palembang fish crackers & kemplang.',
       rights: 'All rights reserved.',
       menuOpen: 'Open menu',
@@ -321,7 +329,7 @@
 
   // Everything outside the header is hidden from keyboard and screen readers
   // while the full-screen mobile menu is open.
-  const backgroundRegions = [...document.querySelectorAll('.skip-link, main, .site-footer, .floating-whatsapp')];
+  const backgroundRegions = [...document.querySelectorAll('.skip-link, main, .site-footer, .floating-whatsapp, .back-to-top')];
 
   function isMenuOpen() {
     return mainNav.classList.contains('open');
@@ -359,8 +367,11 @@
     }
   });
 
+  const backToTop = document.getElementById('backToTop');
+
   function updateHeader() {
     header.classList.toggle('scrolled', window.scrollY > 30);
+    if (backToTop) backToTop.classList.toggle('is-shown', window.scrollY > window.innerHeight * 1.2);
   }
 
   // Only sections that have a menu entry can become "active". Sections without
@@ -421,21 +432,70 @@
 
 
   const supportsFinePointer = window.matchMedia('(pointer:fine)').matches;
-  if (supportsFinePointer) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (supportsFinePointer && !prefersReducedMotion) {
     parallaxCards.forEach((card) => {
+      // mousemove fires far more often than the screen refreshes; apply only
+      // the latest position once per frame.
+      let pending = null;
       card.addEventListener('mousemove', (event) => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-        const moveX = (x - 0.5) * 18;
-        const moveY = (y - 0.5) * 18;
-        card.style.setProperty('--move-x', `${moveX}px`);
-        card.style.setProperty('--move-y', `${moveY}px`);
+        const firstInFrame = pending === null;
+        pending = { x: event.clientX, y: event.clientY };
+        if (!firstInFrame) return;
+        window.requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = (pending.x - rect.left) / rect.width;
+          const y = (pending.y - rect.top) / rect.height;
+          card.style.setProperty('--move-x', `${(x - 0.5) * 18}px`);
+          card.style.setProperty('--move-y', `${(y - 0.5) * 18}px`);
+          pending = null;
+        });
       });
       card.addEventListener('mouseleave', () => {
         card.style.setProperty('--move-x', '0px');
         card.style.setProperty('--move-y', '0px');
       });
+    });
+  }
+
+  // Copy the WhatsApp number (for visitors who prefer saving the contact).
+  const copyButton = document.getElementById('copyNumber');
+  const copyStatus = document.getElementById('copyStatus');
+  let copyResetTimer = null;
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      const ok = document.execCommand('copy');
+      helper.remove();
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+
+  if (copyButton && whatsappNumber) {
+    copyButton.hidden = false;
+    const label = copyButton.querySelector('[data-i18n]');
+    copyButton.addEventListener('click', () => {
+      copyText(`+${whatsappNumber}`).then(() => {
+        label.textContent = t('copyNumberDone');
+        copyButton.classList.add('is-done');
+        if (copyStatus) copyStatus.textContent = t('copyNumberStatus');
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          label.textContent = t('copyNumber');
+          copyButton.classList.remove('is-done');
+          if (copyStatus) copyStatus.textContent = '';
+        }, 2200);
+      }).catch(() => { /* leave the number visible for manual copying */ });
     });
   }
 
