@@ -477,6 +477,77 @@ main:focus-visible { outline: none; }
 .contact-phone strong { color: #ffffff; font-weight: 600; letter-spacing: .03em; }
 .text-link { color: var(--gold-soft); border-bottom: 1px solid var(--line); padding: 0 2px 6px; }
 
+/* WhatsApp order form */
+.order-form {
+  margin-top: 28px;
+  padding: clamp(30px, 4.5vw, 60px);
+  border: 1px solid rgba(229,189,109,.24);
+  background: linear-gradient(145deg, rgba(38,9,6,.8), rgba(14,3,2,.95));
+}
+.order-form-intro { max-width: 640px; margin-bottom: 30px; }
+.order-form h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+.order-form-intro p { margin: 14px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.order-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-bottom: 28px;
+}
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field > span { color: #e7d9c6; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.field-wide { grid-column: 1 / -1; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid rgba(229,189,109,.3);
+  border-radius: 8px;
+  background: rgba(8,1,0,.55);
+  color: var(--paper);
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS from zooming into the field */
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gold-soft) 50%), linear-gradient(135deg, var(--gold-soft) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+.field select option { background: #1c0604; color: var(--paper); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--gold-soft);
+  box-shadow: 0 0 0 3px rgba(229,189,109,.18);
+  outline: none;
+}
+.field-error { display: none; color: #ff8f80; font-size: 12.5px; }
+.field.has-error input { border-color: #ff6b57; }
+.field.has-error .field-error { display: block; }
+.qty-stepper { display: grid; grid-template-columns: 50px 1fr 50px; }
+.qty-stepper input { border-radius: 0; text-align: center; -moz-appearance: textfield; }
+.qty-stepper input::-webkit-outer-spin-button,
+.qty-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-stepper button {
+  border: 1px solid rgba(229,189,109,.3);
+  background: rgba(201,151,66,.12);
+  color: var(--gold-soft);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.qty-stepper button:first-child { border-radius: 8px 0 0 8px; border-right: 0; }
+.qty-stepper button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+.qty-stepper button:hover { background: rgba(201,151,66,.24); }
+.order-submit { border: 0; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .order-fields { grid-template-columns: 1fr; }
+  .order-form { padding: 30px 22px; }
+}
+
 /* Floating WhatsApp Widget */
 .floating-whatsapp {
   position: fixed;

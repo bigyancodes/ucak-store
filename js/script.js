@@ -61,6 +61,28 @@
       videoHeading: 'Kerenyahan autentik yang<br>disukai anak &amp; keluarga.',
       videoDescription: 'Lihat langsung keceriaan menikmati Kerupuk Ikan & Kemplang UCAK Store yang renyah, gurih, dan lezat.',
       orderNowWa: 'Pesan via WhatsApp',
+      formKicker: 'Formulir Pesanan',
+      formHeading: 'Susun pesanan Anda, kirim lewat WhatsApp.',
+      formDescription: 'Isi detail di bawah ini. Pesan WhatsApp akan terisi otomatis, tinggal kirim.',
+      formProduct: 'Produk',
+      formMixed: 'Campuran / lebih dari satu produk',
+      formQuantity: 'Jumlah (bungkus)',
+      formDecrease: 'Kurangi jumlah',
+      formIncrease: 'Tambah jumlah',
+      formName: 'Nama',
+      formNameError: 'Mohon isi nama Anda.',
+      formCity: 'Kota pengiriman',
+      formCityError: 'Mohon isi kota tujuan pengiriman.',
+      formNote: 'Catatan (opsional)',
+      formSubmit: 'Kirim Pesanan via WhatsApp',
+      orderGreeting: 'Halo UCAK Store, saya ingin memesan:',
+      orderLineProduct: 'Produk',
+      orderLineQuantity: 'Jumlah',
+      orderUnit: 'bungkus',
+      orderLineName: 'Nama',
+      orderLineCity: 'Kota pengiriman',
+      orderLineNote: 'Catatan',
+      orderClosing: 'Mohon info total harga dan ongkos kirimnya. Terima kasih!',
       footerTagline: 'Kerupuk ikan & kemplang premium khas Palembang.',
       rights: 'Hak cipta dilindungi.',
       menuOpen: 'Buka menu',
@@ -127,6 +149,28 @@
       videoHeading: 'Authentic crunch loved by<br>kids &amp; families.',
       videoDescription: 'Watch the joyful moments of enjoying crispy and savory UCAK Store fish crackers.',
       orderNowWa: 'Order via WhatsApp',
+      formKicker: 'Order Form',
+      formHeading: 'Build your order, send it on WhatsApp.',
+      formDescription: 'Fill in the details below. Your WhatsApp message is written for you, just press send.',
+      formProduct: 'Product',
+      formMixed: 'Mixed / more than one product',
+      formQuantity: 'Quantity (packs)',
+      formDecrease: 'Decrease quantity',
+      formIncrease: 'Increase quantity',
+      formName: 'Name',
+      formNameError: 'Please enter your name.',
+      formCity: 'Delivery city',
+      formCityError: 'Please enter the delivery city.',
+      formNote: 'Note (optional)',
+      formSubmit: 'Send Order via WhatsApp',
+      orderGreeting: 'Hello UCAK Store, I would like to order:',
+      orderLineProduct: 'Product',
+      orderLineQuantity: 'Quantity',
+      orderUnit: 'packs',
+      orderLineName: 'Name',
+      orderLineCity: 'Delivery city',
+      orderLineNote: 'Note',
+      orderClosing: 'Please let me know the total price and shipping cost. Thank you!',
       footerTagline: 'Premium Palembang fish crackers & kemplang.',
       rights: 'All rights reserved.',
       menuOpen: 'Open menu',
@@ -392,6 +436,105 @@
         card.style.setProperty('--move-x', '0px');
         card.style.setProperty('--move-y', '0px');
       });
+    });
+  }
+
+  // Order form: builds a pre-filled WhatsApp message from the visitor's choices.
+  const orderForm = document.getElementById('orderForm');
+
+  const MIN_QUANTITY = 1;
+  const MAX_QUANTITY = 999;
+
+  /** Turns any input into a whole number of packs between 1 and 999. */
+  function clampQuantity(value) {
+    const number = Math.round(Number(value));
+    if (!Number.isFinite(number) || number < MIN_QUANTITY) return MIN_QUANTITY;
+    return Math.min(number, MAX_QUANTITY);
+  }
+
+  /**
+   * Builds the WhatsApp order message.
+   * @param {{product: string, quantity: number, name: string, city: string, note?: string}} data
+   *   `product` is a translation key such as "curlyKemplang".
+   * @param {(key: string) => string} t  Translation lookup for the current language.
+   */
+  function buildOrderMessage(data, t) {
+    const lines = [
+      t('orderGreeting'),
+      `- ${t('orderLineProduct')}: ${t(data.product)}`,
+      `- ${t('orderLineQuantity')}: ${clampQuantity(data.quantity)} ${t('orderUnit')}`,
+      `- ${t('orderLineName')}: ${String(data.name).trim()}`,
+      `- ${t('orderLineCity')}: ${String(data.city).trim()}`
+    ];
+    const note = data.note ? String(data.note).trim() : '';
+    if (note) lines.push(`- ${t('orderLineNote')}: ${note}`);
+    lines.push('', t('orderClosing'));
+    return lines.join('\n');
+  }
+
+  /** Full wa.me link for a phone number (digits only, with country code). */
+  function whatsappUrl(number, message) {
+    const digits = String(number).replace(/\D/g, '');
+    return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  }
+
+
+  if (orderForm) {
+    const quantityInput = orderForm.elements.quantity;
+    orderForm.querySelectorAll('[data-qty-step]').forEach((button) => {
+      button.addEventListener('click', () => {
+        quantityInput.value = clampQuantity(Number(quantityInput.value) + Number(button.dataset.qtyStep));
+      });
+    });
+    quantityInput.addEventListener('change', () => {
+      quantityInput.value = clampQuantity(quantityInput.value);
+    });
+
+    // Clear the error state as soon as the visitor starts fixing a field.
+    orderForm.addEventListener('input', (event) => {
+      const field = event.target.closest('.field');
+      if (field && event.target.value.trim()) field.classList.remove('has-error');
+    });
+
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = {
+        product: orderForm.elements.product.value,
+        quantity: clampQuantity(quantityInput.value),
+        name: orderForm.elements.name.value.trim(),
+        city: orderForm.elements.city.value.trim(),
+        note: orderForm.elements.note.value.trim()
+      };
+
+      let firstInvalid = null;
+      ['name', 'city'].forEach((fieldName) => {
+        const input = orderForm.elements[fieldName];
+        const invalid = !data[fieldName];
+        input.closest('.field').classList.toggle('has-error', invalid);
+        input.setAttribute('aria-invalid', String(invalid));
+        if (invalid && !firstInvalid) firstInvalid = input;
+      });
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      if (!whatsappNumber) {
+        alert(t('whatsappMissing'));
+        return;
+      }
+
+      const url = whatsappUrl(whatsappNumber, buildOrderMessage(data, t));
+      // A real link click opens WhatsApp in a new tab without popup blockers
+      // stepping in. (window.open with 'noopener' always returns null, so it
+      // can't be used to detect a blocked popup.)
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     });
   }
 
