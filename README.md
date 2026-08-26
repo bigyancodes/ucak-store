@@ -45,7 +45,15 @@ ucak-store/
 │   └── style.css             # Main stylesheet (design system, components, responsive layout)
 ├── js/
 │   └── script.js            # Language switching, mobile menu, animations, and WhatsApp integration
+├── scripts/
+│   └── check-site.mjs        # Checks translations and file references (no dependencies)
+├── .github/workflows/
+│   └── site-checks.yml       # Runs the checks on every push and pull request
 ├── index.html                # Main semantic HTML template
+├── 404.html                  # Bilingual "page not found" page
+├── site.webmanifest          # App name, icon and colours for "Add to Home Screen"
+├── robots.txt                # Lets search engines crawl the site
+├── .editorconfig             # Shared editor settings
 ├── .gitignore                # Git ignore rules
 └── README.md                 # Project documentation
 ```
@@ -64,6 +72,12 @@ ucak-store/
 
 2. **Open the project:**
    Simply double-click `index.html` or open it with Live Server in VS Code.
+
+3. **Run the checks (optional, needs Node.js 18+):**
+   ```bash
+   node scripts/check-site.mjs
+   ```
+   This confirms every translation key exists in both languages and that every image, video and file the page links to is present. The checks run automatically on GitHub for each push.
 
 ---
 

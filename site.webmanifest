@@ -1,0 +1,14 @@
+{
+  "name": "UCAK Store — Kerupuk Ikan & Kemplang Premium",
+  "short_name": "UCAK Store",
+  "description": "Kerupuk ikan dan kemplang premium khas Palembang.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080100",
+  "theme_color": "#190504",
+  "icons": [
+    { "src": "assets/images/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+  ]
+}
