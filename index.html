@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/favicon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" as="image" href="assets/images/hero-products.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/hero-products.webp" imagesrcset="assets/images/hero-products-900.webp 900w, assets/images/hero-products.webp 1672w" imagesizes="100vw" type="image/webp" fetchpriority="high">
 
   <!-- Social sharing previews. For image previews on Facebook/WhatsApp, add
        <meta property="og:image" content="https://YOUR-DOMAIN/assets/images/hero-products.jpg">
@@ -76,8 +76,8 @@
   <main id="konten" tabindex="-1">
     <section class="hero" id="beranda" aria-label="Sambutan UCAK Store" data-i18n-aria="heroAria">
       <picture class="hero-picture" aria-hidden="true">
-        <source srcset="assets/images/hero-products.webp" type="image/webp">
-        <img src="assets/images/hero-products.jpg" alt="" width="1672" height="941" fetchpriority="high">
+        <source srcset="assets/images/hero-products-900.webp 900w, assets/images/hero-products.webp 1672w" sizes="100vw" type="image/webp">
+        <img src="assets/images/hero-products.jpg" srcset="assets/images/hero-products-900.jpg 900w, assets/images/hero-products.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high">
       </picture>
       <div class="hero-shade"></div>
       <div class="hero-glow"></div>
@@ -120,8 +120,8 @@
         <article class="product-card reveal">
           <div class="product-media">
             <picture>
-              <source srcset="assets/images/product-round-classic.webp" type="image/webp">
-              <img src="assets/images/product-round-classic.jpg" width="960" height="1200" alt="UCAK round fish crackers in premium packaging" data-i18n-alt="roundImageAlt" loading="lazy" decoding="async">
+              <source srcset="assets/images/product-round-classic-480.webp 480w, assets/images/product-round-classic.webp 960w" sizes="(max-width: 820px) min(520px, calc(100vw - 40px)), 360px" type="image/webp">
+              <img src="assets/images/product-round-classic.jpg" srcset="assets/images/product-round-classic-480.jpg 480w, assets/images/product-round-classic.jpg 960w" sizes="(max-width: 820px) min(520px, calc(100vw - 40px)), 360px" width="960" height="1200" alt="UCAK round fish crackers in premium packaging" data-i18n-alt="roundImageAlt" loading="lazy" decoding="async">
             </picture>
             <span class="product-number">01</span>
             <span class="product-badge" data-i18n="bestSeller">Best Seller</span>
@@ -137,8 +137,8 @@
         <article class="product-card featured reveal">
           <div class="product-media">
             <picture>
-              <source srcset="assets/images/product-curly-kemplang.webp" type="image/webp">
-              <img src="assets/images/product-curly-kemplang.jpg" width="960" height="1200" alt="UCAK curly kemplang in premium packaging" data-i18n-alt="curlyImageAlt" loading="lazy" decoding="async">
+              <source srcset="assets/images/product-curly-kemplang-480.webp 480w, assets/images/product-curly-kemplang.webp 960w" sizes="(max-width: 820px) min(520px, calc(100vw - 40px)), 360px" type="image/webp">
+              <img src="assets/images/product-curly-kemplang.jpg" srcset="assets/images/product-curly-kemplang-480.jpg 480w, assets/images/product-curly-kemplang.jpg 960w" sizes="(max-width: 820px) min(520px, calc(100vw - 40px)), 360px" width="960" height="1200" alt="UCAK curly kemplang in premium packaging" data-i18n-alt="curlyImageAlt" loading="lazy" decoding="async">
             </picture>
             <span class="product-number">02</span>
             <span class="product-badge" data-i18n="signatureProduct">Signature</span>
@@ -154,8 +154,8 @@
         <article class="product-card reveal">
           <div class="product-media">
             <picture>
-              <source srcset="assets/images/product-round-premium.webp" type="image/webp">
-              <img src="assets/images/product-round-premium.jpg" width="960" height="1200" alt="UCAK premium round kemplang in clear packaging" data-i18n-alt="premiumImageAlt" loading="lazy" decoding="async">
+              <source srcset="assets/images/product-round-premium-480.webp 480w, assets/images/product-round-premium.webp 960w" sizes="(max-width: 820px) min(520px, calc(100vw - 40px)), 360px" type="image/webp">
+              <img src="assets/images/product-round-premium.jpg" srcset="assets/images/product-round-premium-480.jpg 480w, assets/images/product-round-premium.jpg 960w" sizes="(max-width: 820px) min(520px, calc(100vw - 40px)), 360px" width="960" height="1200" alt="UCAK premium round kemplang in clear packaging" data-i18n-alt="premiumImageAlt" loading="lazy" decoding="async">
             </picture>
             <span class="product-number">03</span>
             <span class="product-badge" data-i18n="premiumChoice">Premium Choice</span>
