@@ -87,6 +87,10 @@
       copyNumberDone: 'Tersalin',
       copyNumberStatus: 'Nomor WhatsApp disalin ke clipboard.',
       backToTop: 'Kembali ke atas',
+      zoomPhoto: 'Perbesar foto',
+      prevPhoto: 'Foto sebelumnya',
+      nextPhoto: 'Foto berikutnya',
+      closePhoto: 'Tutup foto',
       footerTagline: 'Kerupuk ikan & kemplang premium khas Palembang.',
       rights: 'Hak cipta dilindungi.',
       menuOpen: 'Buka menu',
@@ -179,6 +183,10 @@
       copyNumberDone: 'Copied',
       copyNumberStatus: 'WhatsApp number copied to clipboard.',
       backToTop: 'Back to top',
+      zoomPhoto: 'Enlarge photo',
+      prevPhoto: 'Previous photo',
+      nextPhoto: 'Next photo',
+      closePhoto: 'Close photo',
       footerTagline: 'Premium Palembang fish crackers & kemplang.',
       rights: 'All rights reserved.',
       menuOpen: 'Open menu',
@@ -456,6 +464,49 @@
         card.style.setProperty('--move-y', '0px');
       });
     });
+  }
+
+  // Product photo viewer: opens the full-size photo in a modal dialog.
+  const photoDialog = document.getElementById('photoDialog');
+  const photoButtons = [...document.querySelectorAll('.product-zoom')];
+  let photoIndex = 0;
+
+  function showPhoto(index) {
+    photoIndex = (index + photoButtons.length) % photoButtons.length;
+    const button = photoButtons[photoIndex];
+    const base = button.dataset.photo;
+    const title = t(button.dataset.photoTitle);
+    document.getElementById('photoDialogWebp').srcset = `${base}.webp`;
+    const image = document.getElementById('photoDialogImg');
+    image.src = `${base}.jpg`;
+    image.alt = button.closest('.product-card').querySelector('.product-media img').alt;
+    document.getElementById('photoDialogTitle').textContent = title;
+  }
+
+  if (photoDialog && typeof photoDialog.showModal === 'function' && photoButtons.length) {
+    photoButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        showPhoto(index);
+        photoDialog.showModal();
+        document.body.classList.add('dialog-open');
+      });
+    });
+    photoDialog.querySelectorAll('[data-photo-step]').forEach((button) => {
+      button.addEventListener('click', () => showPhoto(photoIndex + Number(button.dataset.photoStep)));
+    });
+    document.getElementById('photoDialogClose').addEventListener('click', () => photoDialog.close());
+    photoDialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
+      if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+    });
+    // Clicking the dark backdrop (outside the photo) closes the viewer.
+    photoDialog.addEventListener('click', (event) => {
+      if (event.target === photoDialog) photoDialog.close();
+    });
+    photoDialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
+  } else {
+    // Very old browsers without <dialog>: hide the zoom buttons.
+    photoButtons.forEach((button) => { button.hidden = true; });
   }
 
   // Copy the WhatsApp number (for visitors who prefer saving the contact).

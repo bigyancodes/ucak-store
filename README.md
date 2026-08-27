@@ -17,6 +17,7 @@ A modern, responsive, bilingual web storefront designed for **UCAK Store** — a
 - **🎨 Premium Visual Aesthetic**: Dark-themed luxury color palette, refined typography, and smooth micro-interactions.
 - **⚡ Optimized Media Performance**: Utilizes modern `<picture>` tags with WebP format and JPG fallback for fast loading and crisp visuals.
 - **💬 Direct WhatsApp & Social Integration**: Pre-configured dynamic WhatsApp order messages and Instagram integration.
+- **🔎 Product Photo Viewer**: Tap the magnifier on any product to see its photo full size; browse with the arrow buttons or ← → keys, close with Esc.
 - **📋 Quick Actions**: One-tap copy of the WhatsApp number, a back-to-top button that appears on long scrolls.
 - **🧾 WhatsApp Order Form**: Visitors pick a product and quantity, add their name, city and a note, and the site writes the full order message for them in their language.
 - **🎥 Video Showcase Section**: Embedded high-definition video highlight showcasing the authentic preparation and product quality.
