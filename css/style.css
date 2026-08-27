@@ -360,6 +360,37 @@ main:focus-visible { outline: none; }
 .product-card a { display: inline-flex; align-self: flex-start; gap: 10px; align-items: center; margin-top: auto; color: #fff0d2; font-size: 14px; border-bottom: 1px solid rgba(229,189,109,.38); padding-bottom: 5px; }
 .product-card a span:last-child { color: var(--gold-soft); }
 
+/* FAQ */
+.faq { max-width: 980px; margin: 0 auto; }
+.faq .section-heading { margin-bottom: 40px; }
+.faq-list { border-top: 1px solid rgba(229,189,109,.22); }
+.faq-item { border-bottom: 1px solid rgba(229,189,109,.22); }
+.faq-item summary {
+  position: relative;
+  padding: 24px 48px 24px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(19px, 1.6vw, 23px);
+  cursor: pointer;
+  list-style: none;
+  transition: color .2s ease;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  color: var(--gold-soft);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 300;
+  transform: translateY(-50%);
+  transition: transform .25s ease;
+}
+.faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-item summary:hover { color: #fff6e7; }
+.faq-item p { margin: -6px 0 24px; max-width: 760px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+
 /* Video Showcase Section */
 .video-section {
   max-width: var(--max);
