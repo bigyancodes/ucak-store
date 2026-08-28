@@ -19,7 +19,7 @@ A modern, responsive, bilingual web storefront designed for **UCAK Store** — a
 - **💬 Direct WhatsApp & Social Integration**: Pre-configured dynamic WhatsApp order messages and Instagram integration.
 - **🔎 Product Photo Viewer**: Tap the magnifier on any product to see its photo full size; browse with the arrow buttons or ← → keys, close with Esc.
 - **❓ FAQ Section**: Bilingual answers about ordering, delivery, price, ingredients, halal status and storage. Built with native `<details>` so it works without JavaScript.
-- **📋 Quick Actions**: One-tap copy of the WhatsApp number, a back-to-top button that appears on long scrolls.
+- **📋 Quick Actions**: One-tap copy of the WhatsApp number, a back-to-top button that appears on long scrolls, and a Share button that opens the phone's share sheet (or copies the link on desktop).
 - **🧾 WhatsApp Order Form**: Visitors pick a product and quantity, add their name, city and a note, and the site writes the full order message for them in their language.
 - **🎥 Video Showcase Section**: Embedded high-definition video highlight showcasing the authentic preparation and product quality.
 - **♿ Keyboard & Screen-Reader Friendly**: Skip-to-content link, visible focus styles, Escape closes the mobile menu, and background content is made inert while the menu is open.

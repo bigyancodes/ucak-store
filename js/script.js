@@ -106,6 +106,9 @@
       prevPhoto: 'Foto sebelumnya',
       nextPhoto: 'Foto berikutnya',
       closePhoto: 'Tutup foto',
+      shareSite: 'Bagikan',
+      shareCopied: 'Tautan disalin',
+      shareText: 'Kerupuk ikan & kemplang premium khas Palembang dari UCAK Store.',
       footerTagline: 'Kerupuk ikan & kemplang premium khas Palembang.',
       rights: 'Hak cipta dilindungi.',
       menuOpen: 'Buka menu',
@@ -217,6 +220,9 @@
       prevPhoto: 'Previous photo',
       nextPhoto: 'Next photo',
       closePhoto: 'Close photo',
+      shareSite: 'Share',
+      shareCopied: 'Link copied',
+      shareText: 'Premium Palembang fish crackers & kemplang from UCAK Store.',
       footerTagline: 'Premium Palembang fish crackers & kemplang.',
       rights: 'All rights reserved.',
       menuOpen: 'Open menu',
@@ -577,6 +583,37 @@
           if (copyStatus) copyStatus.textContent = '';
         }, 2200);
       }).catch(() => { /* leave the number visible for manual copying */ });
+    });
+  }
+
+  // Share the site: native share sheet on phones, copy link elsewhere.
+  const shareButton = document.getElementById('shareSite');
+  if (shareButton) {
+    const shareLabel = shareButton.querySelector('[data-i18n]');
+    let shareResetTimer = null;
+    shareButton.addEventListener('click', async () => {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      url.searchParams.set('lang', currentLanguage);
+      const shareData = { title: t('pageTitle'), text: t('shareText'), url: url.toString() };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (error) {
+          if (error && error.name === 'AbortError') return; // visitor closed the sheet
+        }
+      }
+      try {
+        await copyText(shareData.url);
+        shareLabel.textContent = t('shareCopied');
+        if (copyStatus) copyStatus.textContent = t('shareCopied');
+        clearTimeout(shareResetTimer);
+        shareResetTimer = setTimeout(() => {
+          shareLabel.textContent = t('shareSite');
+          if (copyStatus) copyStatus.textContent = '';
+        }, 2200);
+      } catch (error) { /* nothing else to fall back to */ }
     });
   }
 

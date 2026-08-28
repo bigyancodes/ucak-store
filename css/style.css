@@ -653,6 +653,24 @@ body.dialog-open { overflow: hidden; }
   .photo-next { right: 8px; }
 }
 
+/* Share button (footer) */
+.share-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(229,189,109,.35);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--gold-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.share-site svg { width: 16px; height: 16px; }
+.share-site:hover { background: rgba(201,151,66,.12); }
+
 /* Copy number */
 .visually-hidden {
   position: absolute !important;
@@ -783,7 +801,7 @@ body.menu-open .floating-whatsapp {
 
 .site-footer {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: 28px;
   padding: 34px clamp(28px, 5vw, 80px);
