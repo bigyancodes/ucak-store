@@ -572,6 +572,21 @@ main:focus-visible { outline: none; }
 .qty-stepper button:first-child { border-radius: 8px 0 0 8px; border-right: 0; }
 .qty-stepper button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
 .qty-stepper button:hover { background: rgba(201,151,66,.24); }
+.field-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+.field-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--gold-soft);
+  cursor: pointer;
+}
 .order-submit { border: 0; cursor: pointer; }
 
 @media (max-width: 640px) {

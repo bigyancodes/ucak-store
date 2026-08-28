@@ -89,6 +89,7 @@
       formCity: 'Kota pengiriman',
       formCityError: 'Mohon isi kota tujuan pengiriman.',
       formNote: 'Catatan (opsional)',
+      formRemember: 'Ingat nama dan kota saya di perangkat ini',
       formSubmit: 'Kirim Pesanan via WhatsApp',
       orderGreeting: 'Halo UCAK Store, saya ingin memesan:',
       orderLineProduct: 'Produk',
@@ -203,6 +204,7 @@
       formCity: 'Delivery city',
       formCityError: 'Please enter the delivery city.',
       formNote: 'Note (optional)',
+      formRemember: 'Remember my name and city on this device',
       formSubmit: 'Send Order via WhatsApp',
       orderGreeting: 'Hello UCAK Store, I would like to order:',
       orderLineProduct: 'Product',
@@ -657,8 +659,33 @@
   }
 
 
+  // Returning customers can opt in to having their name and city filled in.
+  // Stored only in this browser; unticking the box and sending clears it.
+  const CUSTOMER_KEY = 'ucakCustomer';
+
+  function loadCustomer() {
+    try {
+      const saved = JSON.parse(storage.get(CUSTOMER_KEY) || 'null');
+      return saved && typeof saved === 'object' ? saved : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function rememberCustomer(remember, data) {
+    if (remember) storage.set(CUSTOMER_KEY, JSON.stringify({ name: data.name, city: data.city }));
+    else storage.remove(CUSTOMER_KEY);
+  }
+
   if (orderForm) {
     const quantityInput = orderForm.elements.quantity;
+    const savedCustomer = loadCustomer();
+    if (savedCustomer) {
+      if (typeof savedCustomer.name === 'string') orderForm.elements.name.value = savedCustomer.name.slice(0, 80);
+      if (typeof savedCustomer.city === 'string') orderForm.elements.city.value = savedCustomer.city.slice(0, 80);
+      orderForm.elements.remember.checked = true;
+    }
+
     orderForm.querySelectorAll('[data-qty-step]').forEach((button) => {
       button.addEventListener('click', () => {
         quantityInput.value = clampQuantity(Number(quantityInput.value) + Number(button.dataset.qtyStep));
@@ -701,6 +728,8 @@
         alert(t('whatsappMissing'));
         return;
       }
+
+      rememberCustomer(orderForm.elements.remember.checked, data);
 
       const url = whatsappUrl(whatsappNumber, buildOrderMessage(data, t));
       // A real link click opens WhatsApp in a new tab without popup blockers
