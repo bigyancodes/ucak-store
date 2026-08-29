@@ -47,7 +47,10 @@ ucak-store/
 ├── css/
 │   └── style.css             # Main stylesheet (design system, components, responsive layout)
 ├── js/
+│   ├── order.js             # Order-message helpers (pure functions, unit-tested)
 │   └── script.js            # Language switching, mobile menu, animations, and WhatsApp integration
+├── tests/
+│   └── order.test.mjs       # Unit tests for js/order.js (node --test)
 ├── scripts/
 │   └── check-site.mjs        # Checks translations and file references (no dependencies)
 ├── .github/workflows/
@@ -80,7 +83,11 @@ ucak-store/
    ```bash
    node scripts/check-site.mjs
    ```
-   This confirms every translation key exists in both languages and that every image, video and file the page links to is present. The checks run automatically on GitHub for each push.
+   This confirms every translation key exists in both languages and that every image, video and file the page links to is present. Run the unit tests for the order form with:
+   ```bash
+   node --test tests/*.test.mjs
+   ```
+   Both run automatically on GitHub for each push.
 
 ---
 

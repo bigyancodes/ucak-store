@@ -15,3 +15,5 @@ jobs:
           node-version: 20
       - name: Check translations and file references
         run: node scripts/check-site.mjs
+      - name: Run unit tests
+        run: node --test tests/*.test.mjs

@@ -622,42 +622,8 @@
   // Order form: builds a pre-filled WhatsApp message from the visitor's choices.
   const orderForm = document.getElementById('orderForm');
 
-  const MIN_QUANTITY = 1;
-  const MAX_QUANTITY = 999;
-
-  /** Turns any input into a whole number of packs between 1 and 999. */
-  function clampQuantity(value) {
-    const number = Math.round(Number(value));
-    if (!Number.isFinite(number) || number < MIN_QUANTITY) return MIN_QUANTITY;
-    return Math.min(number, MAX_QUANTITY);
-  }
-
-  /**
-   * Builds the WhatsApp order message.
-   * @param {{product: string, quantity: number, name: string, city: string, note?: string}} data
-   *   `product` is a translation key such as "curlyKemplang".
-   * @param {(key: string) => string} t  Translation lookup for the current language.
-   */
-  function buildOrderMessage(data, t) {
-    const lines = [
-      t('orderGreeting'),
-      `- ${t('orderLineProduct')}: ${t(data.product)}`,
-      `- ${t('orderLineQuantity')}: ${clampQuantity(data.quantity)} ${t('orderUnit')}`,
-      `- ${t('orderLineName')}: ${String(data.name).trim()}`,
-      `- ${t('orderLineCity')}: ${String(data.city).trim()}`
-    ];
-    const note = data.note ? String(data.note).trim() : '';
-    if (note) lines.push(`- ${t('orderLineNote')}: ${note}`);
-    lines.push('', t('orderClosing'));
-    return lines.join('\n');
-  }
-
-  /** Full wa.me link for a phone number (digits only, with country code). */
-  function whatsappUrl(number, message) {
-    const digits = String(number).replace(/\D/g, '');
-    return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
-  }
-
+  // Pure helpers live in js/order.js so they can be unit-tested.
+  const { clampQuantity, buildOrderMessage, whatsappUrl } = window.UCAKOrder;
 
   // Returning customers can opt in to having their name and city filled in.
   // Stored only in this browser; unticking the box and sending clears it.
