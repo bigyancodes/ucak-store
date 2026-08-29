@@ -757,6 +757,20 @@
     videoObserver.observe(promoVideo);
   }
 
+  // Closed <details> hide their answers on paper, so open every FAQ item for
+  // printing and restore the visitor's own open/closed state afterwards.
+  const faqItems = [...document.querySelectorAll('.faq-item')];
+  let faqStateBeforePrint = null;
+  window.addEventListener('beforeprint', () => {
+    faqStateBeforePrint = faqItems.map((item) => item.open);
+    faqItems.forEach((item) => { item.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    if (!faqStateBeforePrint) return;
+    faqItems.forEach((item, index) => { item.open = faqStateBeforePrint[index]; });
+    faqStateBeforePrint = null;
+  });
+
   applyLanguage(currentLanguage);
   syncLanguageInUrl(currentLanguage, false);
   updateHeader();
